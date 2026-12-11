@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Gaegu:wght@700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet">
-<link href="style.css" rel="stylesheet">
+<link href="style.css?v=4" rel="stylesheet">
 </head>
 <body>
 
@@ -48,7 +48,6 @@
 
 <section id="story" class="story sec" aria-labelledby="h-story">
   <div class="wrap">
-    <p class="hand">우리 얘기, 짧게 할게요</p>
     <h2 id="h-story" class="statement">
       두꺼운 패티가 정답인 줄 알았는데,
       얇게 <em>꾹</em> 누르니까 가장자리가 레이스처럼 바삭해지더라고요.
@@ -72,7 +71,6 @@
   </div>
   <div class="wrap sizzle-copy">
     <h2><span>치이익—</span>이 소리까지가<br>메뉴입니다.</h2>
-    <p>오픈 키친이라 숨길 게 없어요. 자리에 앉으면 누르는 소리부터 들립니다.</p>
   </div>
 </section>
 
@@ -130,7 +128,7 @@
       <div class="panel">
         <p class="how">재료를 눌러 올려보세요. 다 쌓았으면 아래 버튼을 <b>꾸욱</b> 누르고 있으면 주문표가 나와요.</p>
         <ul class="ings" id="ings"></ul>
-        <div class="total"><span>지금 이 버거</span><b id="total">0</b><span>원</span></div>
+        <div class="total"><b id="total">0</b><span>원</span></div>
         <button type="button" class="press" id="press"><i></i><span>꾸욱 눌러서 주문</span></button>
         <button type="button" class="reset" id="reset">처음부터 다시</button>
         <div class="ticket" id="ticket" hidden>
@@ -161,7 +159,7 @@
   <div class="wrap deal-in">
     <div class="deal-copy">
       <p class="hand">매주 수요일은</p>
-      <h2 id="h-deal"><span class="en">1<i>+</i>1</span>꾹데이</h2>
+      <h2 id="h-deal"><span class="en">1<i>+</i>1</span><span class="ko">꾹데이</span></h2>
       <p>클래식 꾹 하나 시키면 하나 더. 친구 데려오라는 뜻이에요. 17시부터 21시까지, 매장 식사만.</p>
       <a class="btn btn-blue btn-lg" href="#visit">매장 찾기</a>
     </div>
@@ -176,7 +174,6 @@
   <div class="wrap">
     <header class="sec-head">
       <h2 id="h-visit">놀러 와요,<br>성수 골목으로.</h2>
-      <p>파란 타일 카운터랑 노란 의자가 보이면 맞게 오신 거예요.</p>
     </header>
     <div class="visit-grid">
       <figure><img src="assets/img/hero.webp" alt="파란 하늘 아래, 파란 박스에 담긴 더블 스매시버거를 든 손" loading="lazy"></figure>
@@ -198,12 +195,11 @@
 <footer class="foot">
   <div class="checker" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="foot-line">배고프면 지는 거예요. <a href="#build">지금 쌓기</a></p>
     <p class="giant" aria-hidden="true">GGUK!</p>
     <p class="fine">© 2026 꾹버거 GGUK BURGER. 가상의 브랜드로 만든 시안이며 주소·가격·행사는 예시입니다.</p>
   </div>
 </footer>
 
-<script src="main.js"></script>
+<script src="main.js?v=4"></script>
 </body>
 </html>
