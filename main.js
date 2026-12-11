@@ -29,7 +29,8 @@ function layer(file, sink) {
 }
 
 // 카드가 화면에 보이기 전까지는 재료를 숨겨 둔다
-let landed = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let landed = still;
 
 function render() {
   const stack = $('stack');
@@ -42,9 +43,9 @@ function render() {
   want.slice(same).forEach((f, i) => {
     const el = layer(f, sinks[f] ?? ING[f].sink);
     el.style.zIndex = same + i;
-    el.style.animationDelay = `${i * 60}ms`;
     if (!landed) el.classList.add('wait');
     stack.append(el);
+    if (landed && !still) fallLayer(el, (same + i) % 2 ? 1 : -1, 140, i * 90);
   });
   stack.setAttribute('aria-label', '버거 구성: ' + (picked.map(k => ING[k].name).join(', ') || '번만'));
   $('total').textContent = won(price());
@@ -114,15 +115,38 @@ function whenStill(el, run) {
   wait();
 }
 
+// 재료 하나가 중력으로 떨어져, 닿는 순간 눌렸다가 출렁이며 잦아든다 (dir: 기우는 방향)
+function fallLayer(el, dir, height, delay) {
+  const FALL = 0.5, TOTAL = 1.2, STEPS = 72;
+  const frames = Array.from({ length: STEPS + 1 }, (_, k) => {
+    const t = k / STEPS * TOTAL;
+    let x = 0, y, r, s;
+    if (t < FALL) {
+      const p = t / FALL;
+      x = dir * 18 * (1 - p) ** 2;
+      y = -height * (1 - p * p);
+      r = dir * (1.4 + 6 * (1 - p));
+      s = -0.035 * p * p; // 떨어지며 살짝 늘어난다
+    } else {
+      const u = t - FALL, w = 2 * Math.PI * 2.8, fade = Math.exp(-6 * u) * (1 - u / (TOTAL - FALL));
+      y = -13 * fade * Math.abs(Math.sin(w / 2 * u));
+      r = dir * 1.4 * fade * Math.cos(w * u);
+      s = fade * (-0.035 * Math.cos(w * u) + 0.1 * Math.sin(w * u));
+    }
+    return { translate: `${x}px ${y}px`, rotate: `${r}deg`, scale: `${1 + s * 0.7} ${1 - s * 1.2}`, opacity: Math.min(1, t / 0.1) };
+  });
+  el.classList.remove('wait');
+  el.animate(frames, { duration: TOTAL * 1000, delay, fill: 'backwards' });
+  // 닿는 순간 아래에 쌓인 것도 같이 살짝 눌린다
+  if (el.previousElementSibling) $('stack').animate(
+    { scale: ['1 1', '1.016 .968', '.996 1.007', '1 1'] },
+    { duration: 190, delay: delay + FALL * 1000, easing: 'ease-out' });
+}
+
 const stage = document.querySelector('.stage');
 if (!landed) whenStill(stage, () => {
   landed = true;
-  stage.style.setProperty('--drop', `${stage.clientHeight}px`);
-  [...$('stack').children].forEach((el, i) => {
-    el.style.animationDelay = `${i * 180}ms`;
-    el.style.setProperty('--tilt', i % 2 ? 1 : -1);
-    el.classList.replace('wait', 'fall');
-  });
+  [...$('stack').children].forEach((el, i) => fallLayer(el, i % 2 ? 1 : -1, stage.clientHeight * 0.8, i * 200));
 });
 
 // 숫자 4개가 같은 시간에 올라가고(냉동 패티만 99→0) 함께 느려지며 멈춘다
