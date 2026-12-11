@@ -119,7 +119,7 @@ if (!landed) whenStill(stage, () => {
   landed = true;
   stage.style.setProperty('--drop', `${stage.clientHeight}px`);
   [...$('stack').children].forEach((el, i) => {
-    el.style.animationDelay = `${i * 105}ms`;
+    el.style.animationDelay = `${i * 210}ms`;
     el.style.setProperty('--tilt', i % 2 ? 1 : -1);
     el.classList.replace('wait', 'fall');
   });
@@ -152,37 +152,9 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   }, { threshold: [0, 0.6] }).observe(facts);
 }
 
-// 꾹 배지: 화면에 붙은 채 계속 돌면서 철판 영상까지 부드럽게 내려간다
+// 꾹 배지: 누르면 여러 바퀴 돌다가 서서히 멈춘다
 const stamp = document.querySelector('.stamp');
-let gliding = false;
-stamp.addEventListener('click', e => {
-  e.preventDefault();
-  const target = document.getElementById('sizzle');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return target.scrollIntoView();
-  if (gliding) return;
-  gliding = true;
-
-  stamp.style.bottom = `${innerHeight - stamp.getBoundingClientRect().bottom}px`;
-  stamp.style.position = 'fixed';
-  stamp.style.zIndex = 20;
-  const spin = stamp.animate({ rotate: ['0deg', '1800deg'] }, { duration: 2400, easing: 'cubic-bezier(.45,0,.35,1)' });
-
-  const from = scrollY;
-  const to = from + target.getBoundingClientRect().top;
-  const t0 = performance.now() + 300;
-  let stopped = false;
-  const stop = () => { stopped = true; }; // 사용자가 직접 스크롤하면 자동 이동을 멈춘다
-  addEventListener('wheel', stop, { once: true, passive: true });
-  addEventListener('touchstart', stop, { once: true, passive: true });
-  requestAnimationFrame(function step(now) {
-    const t = Math.min(1, Math.max(0, (now - t0) / 1800));
-    const eased = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
-    if (!stopped) scrollTo({ top: from + (to - from) * eased, behavior: 'instant' });
-    if (t < 1 && !stopped) requestAnimationFrame(step);
-  });
-
-  spin.finished.then(() => stamp.animate({ opacity: [1, 0] }, 250).finished).then(() => {
-    stamp.removeAttribute('style');
-    gliding = false;
-  });
+stamp.addEventListener('click', () => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || stamp.getAnimations().length) return;
+  stamp.animate({ rotate: ['0deg', '2160deg'] }, { duration: 4500, easing: 'cubic-bezier(.2,.6,.2,1)' });
 });
