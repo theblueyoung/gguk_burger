@@ -41,8 +41,10 @@ p{text-wrap:pretty}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgb(8 16 60/.92),rgb(8 16 60/.6) 26%,transparent 50%)}
 .hero-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:96px}
 .hero h1{font:clamp(56px,10.2vw,196px)/1 var(--kr);text-shadow:0 6px 0 rgb(15 33 112/.35)}
+/* Black Han Sans 글리프 왼쪽 여백만큼 당겨 서브타이틀과 시작선을 맞춘다 */
+.hero h1 span:first-child{margin-left:-.056em}
 .lead{margin-top:-8px;font-size:clamp(18px,1.6vw,28px);font-weight:600;line-height:1.5}
-.stamp{position:absolute;z-index:1;right:var(--gut);bottom:56px;width:clamp(120px,12vw,210px);aspect-ratio:1;border-radius:50%;background:var(--yellow);color:var(--navy)}
+.stamp{position:absolute;z-index:1;right:var(--gut);bottom:56px;width:clamp(120px,12vw,210px);aspect-ratio:1;border-radius:50%;background:var(--yellow);color:var(--navy);cursor:pointer}
 .stamp svg{width:100%;animation:spin 18s linear infinite}
 .stamp text{font:19px var(--en);fill:currentColor}
 .stamp b{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(44px,4.8vw,84px)/1 var(--kr)}
@@ -215,7 +217,9 @@ p{text-wrap:pretty}
   .hero-bg::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:22%;background:linear-gradient(var(--navy),transparent)}
   .hero-in{height:auto;padding-top:40px;padding-bottom:20px}
   .hero h1{font-size:25vw}
-  .hero h1 span{display:block}
+  .lead{margin-top:16px}
+  .hero h1 span{display:block;margin-left:-.056em}
+  .hero h1 span.y{margin-left:-.036em}
   .stamp{display:none}
   .checker{--s:16px}
   .ticker{font-size:22px}
@@ -237,6 +241,21 @@ p{text-wrap:pretty}
   .coupon{left:-8px}
   .sec-head{margin-bottom:48px}
   .card,.info{padding:32px 24px;border-radius:24px}
+}
+/* 띠배너: 영문 서체 하나로 숫자와 글자 높이를 맞춤 */
+.ticker{font-family:var(--en);letter-spacing:.02em;font-variant-numeric:lining-nums}
+.panel{container-type:inline-size}
+.how{font-size:min(15px,2.6cqi);font-weight:500;line-height:1.5;white-space:nowrap;margin-bottom:4px}
+@media (max-width:700px){.how{white-space:normal;font-size:14px}}
+/* 재료 낙하: 카드에 들어오면 위에서 한 장씩 */
+.layer.wait{animation:none;opacity:0}
+.layer.fall{animation:fall .9s both}
+@keyframes fall{
+  0%{opacity:0;translate:0 calc(-1 * var(--drop,700px));animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+  8%{opacity:1}
+  70%{translate:0 0;animation-timing-function:ease-out}
+  84%{translate:0 -16px;animation-timing-function:ease-in}
+  100%{translate:0 0}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}

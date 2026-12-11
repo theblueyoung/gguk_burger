@@ -16,9 +16,9 @@
   <div class="nav wrap">
     <a class="logo" href="#top" aria-label="GGUK burger home">GGUK</a>
     <nav aria-label="Main" lang="en">
+      <a href="#story">STORY</a>
       <a href="#menu">MENU</a>
-      <a href="#build">BUILD</a>
-      <a href="#deal">WED DEAL</a>
+      <a href="#deal">DEAL</a>
       <a href="#visit">VISIT</a>
     </nav>
     <a class="btn btn-yellow" href="#build" lang="en">ORDER NOW</a>
@@ -33,20 +33,20 @@
     <h1 id="h1"><span>꾹!</span> <span>눌러야</span> <span class="y">제맛.</span></h1>
     <p class="lead">주문 들어오면 그때 누릅니다. 가장자리까지 바삭한 서울식 <b>SMASH BURGER</b>.</p>
   </div>
-  <div class="stamp" aria-hidden="true">
-    <svg viewBox="0 0 200 200"><defs><path id="ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text><textPath href="#ring" textLength="462">SMASHED TO ORDER · NEVER FROZEN ·</textPath></text></svg>
-    <b>꾹</b>
-  </div>
+  <a class="stamp" href="#sizzle" aria-label="철판 영상 보기">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text><textPath href="#ring" textLength="462">SMASHED TO ORDER · NEVER FROZEN ·</textPath></text></svg>
+    <b aria-hidden="true">꾹</b>
+  </a>
 </section>
 
 <div class="checker" aria-hidden="true"></div>
 
-<div class="ticker" aria-hidden="true"><div>
-  <span>치이익— 지금 철판 달궈지는 중</span><span>SINCE 2026 SEOUL</span><span>겉은 바삭, 속은 육즙</span><span>NO FROZEN PATTY</span><span>매일 아침 굽는 감자번</span>
-  <span>치이익— 지금 철판 달궈지는 중</span><span>SINCE 2026 SEOUL</span><span>겉은 바삭, 속은 육즙</span><span>NO FROZEN PATTY</span><span>매일 아침 굽는 감자번</span>
+<div class="ticker" lang="en" aria-hidden="true"><div>
+  <span>SIZZLE! THE GRILL IS HOT</span><span>SINCE 2026 SEOUL</span><span>CRISPY EDGE, JUICY INSIDE</span><span>NO FROZEN PATTY</span><span>POTATO BUNS BAKED DAILY</span>
+  <span>SIZZLE! THE GRILL IS HOT</span><span>SINCE 2026 SEOUL</span><span>CRISPY EDGE, JUICY INSIDE</span><span>NO FROZEN PATTY</span><span>POTATO BUNS BAKED DAILY</span>
 </div></div>
 
-<section class="story sec" aria-labelledby="h-story">
+<section id="story" class="story sec" aria-labelledby="h-story">
   <div class="wrap">
     <p class="hand">우리 얘기, 짧게 할게요</p>
     <h2 id="h-story" class="statement">
@@ -64,7 +64,7 @@
   </div>
 </section>
 
-<section class="sizzle" aria-label="철판 위 스매시 현장">
+<section id="sizzle" class="sizzle" aria-label="철판 위 스매시 현장">
   <div class="sizzle-media">
     <video autoplay muted loop playsinline poster="assets/img/smash-poster.webp">
       <source src="assets/smash.mp4" type="video/mp4">
@@ -82,7 +82,6 @@
   <div class="wrap">
     <header class="sec-head">
       <h2 id="h-menu" class="en">THE <span>꾹</span> MENU</h2>
-      <p>버거는 딱 세 개. 고민할 시간에 한 입 더.</p>
     </header>
 
     <div class="burgers">
@@ -109,7 +108,7 @@
       </article>
     </div>
 
-    <h3 class="sides-title"><span class="hand">그리고 곁에 두면 좋은 것들</span>SIDE &amp; SHAKE</h3>
+    <h3 class="sides-title">SIDE &amp; SHAKE</h3>
     <ul class="sides">
       <li><div class="disc"><img src="assets/img/side-fries.webp" alt="크링클 감자튀김" loading="lazy"></div><h4>크링클 프라이</h4><p>3,900원</p></li>
       <li><div class="disc disc-b"><img src="assets/img/side-shake.webp" alt="바닐라 밀크셰이크" loading="lazy"></div><h4>바닐라 셰이크</h4><p>5,500원</p></li>
@@ -122,7 +121,6 @@
   <div class="wrap">
     <header class="sec-head light">
       <h2 id="h-build">네 맘대로 쌓고,<br><span class="y">마지막은 꾹.</span></h2>
-      <p>재료를 눌러 올려보세요. 다 쌓았으면 아래 버튼을 <b>꾸욱</b> 누르고 있으면 주문표가 나와요.</p>
     </header>
     <div class="builder">
       <div class="stage">
@@ -130,6 +128,7 @@
         <span class="boom" aria-hidden="true">꾹!!</span>
       </div>
       <div class="panel">
+        <p class="how">재료를 눌러 올려보세요. 다 쌓았으면 아래 버튼을 <b>꾸욱</b> 누르고 있으면 주문표가 나와요.</p>
         <ul class="ings" id="ings"></ul>
         <div class="total"><span>지금 이 버거</span><b id="total">0</b><span>원</span></div>
         <button type="button" class="press" id="press"><i></i><span>꾸욱 눌러서 주문</span></button>
@@ -147,7 +146,7 @@
 
 <div class="checker" aria-hidden="true"></div>
 
-<section class="steps sec" aria-labelledby="h-steps">
+<section id="how" class="steps sec" aria-labelledby="h-steps">
   <div class="wrap">
     <h2 id="h-steps">주문부터 한 입까지, <span>딱 7분.</span></h2>
     <ol>

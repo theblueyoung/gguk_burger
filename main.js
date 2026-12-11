@@ -28,6 +28,9 @@ function layer(file, sink) {
   return d;
 }
 
+// 카드가 화면에 보이기 전까지는 재료를 숨겨 둔다
+let landed = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 function render() {
   const stack = $('stack');
   const want = ['bun-bottom', ...picked, 'bun-top'];
@@ -40,6 +43,7 @@ function render() {
     const el = layer(f, sinks[f] ?? ING[f].sink);
     el.style.zIndex = same + i;
     el.style.animationDelay = `${i * 60}ms`;
+    if (!landed) el.classList.add('wait');
     stack.append(el);
   });
   stack.setAttribute('aria-label', '버거 구성: ' + (picked.map(k => ING[k].name).join(', ') || '번만'));
@@ -96,6 +100,17 @@ press.addEventListener('click', e => { if (e.detail === 0) order(); });
 
 render();
 
+if (!landed) new IntersectionObserver(([e], io) => {
+  if (!e.isIntersecting) return;
+  io.disconnect();
+  landed = true;
+  e.target.style.setProperty('--drop', `${e.target.clientHeight}px`);
+  [...$('stack').children].forEach((el, i) => {
+    el.style.animationDelay = `${i * 320}ms`;
+    el.classList.replace('wait', 'fall');
+  });
+}, { threshold: 0.45 }).observe(document.querySelector('.stage'));
+
 // 숫자 4개가 같은 시간에 올라가고(냉동 패티만 99→0) 함께 느려지며 멈춘다
 const facts = document.querySelector('.facts');
 const nums = [...facts.querySelectorAll('[data-count]')];
@@ -116,3 +131,13 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     });
   }, { threshold: 0.6 }).observe(facts);
 }
+
+// 꾹 배지: 빠르게 한 바퀴 돈 뒤 철판 영상으로 이동
+const stamp = document.querySelector('.stamp');
+stamp.addEventListener('click', async e => {
+  e.preventDefault();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    await stamp.animate({ rotate: ['0deg', '360deg'] }, { duration: 500, easing: 'cubic-bezier(.6,0,.3,1)' }).finished;
+  }
+  document.getElementById('sizzle').scrollIntoView();
+});
