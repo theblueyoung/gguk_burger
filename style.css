@@ -32,7 +32,7 @@ p{text-wrap:pretty}
 .topbar :focus-visible{outline-color:var(--yellow)}
 .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;height:96px}
 .nav .logo{justify-self:start;display:flex;align-items:center;gap:12px}
-.logo img{width:68px;height:68px;object-fit:contain;padding:5px;border-radius:50%;background:var(--cream)}
+.logo img{width:auto;height:76px}
 .nav nav{grid-column:2}
 .nav .btn{grid-column:3;justify-self:end}
 .logo{font:48px/1 var(--en);letter-spacing:.02em;color:var(--yellow)}
@@ -212,7 +212,7 @@ p{text-wrap:pretty}
   body{font-size:16px}
   .nav{height:72px}
   .logo{font-size:36px}
-  .logo img{width:52px;height:52px;padding:4px}
+  .logo img{height:56px}
   .nav .logo{gap:8px}
   .nav .btn{min-height:44px;padding:0 18px;font-size:15px}
   .hero{height:auto;display:flex;flex-direction:column}
@@ -255,15 +255,16 @@ p{text-wrap:pretty}
 @media (max-width:700px){.how{white-space:normal;font-size:15px}}
 /* 재료 낙하: 카드에 들어오면 위에서 한 장씩 */
 .layer.wait{animation:none;opacity:0}
-.layer.fall{animation:fall 1.2s both}
-/* 0.4초에 떨어지고, 남은 시간은 층마다 반대 방향으로 살짝 흔들리다 멈춘다 */
+.layer.fall{animation:fall 1s both;transform-origin:50% 100%}
+/* 기울어진 채 중력으로 떨어져 바닥에서 살짝 눌렸다가, 작게 한 번 튀고 자리를 잡는다 */
 @keyframes fall{
-  0%{opacity:0;translate:0 calc(-1 * var(--drop,700px));animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+  0%{opacity:0;translate:0 calc(-1 * var(--drop,700px));rotate:calc(var(--tilt,1) * 6deg);animation-timing-function:cubic-bezier(.45,0,.85,.55)}
   6%{opacity:1}
-  35%{translate:0 0;rotate:0deg;animation-timing-function:ease-out}
-  55%{translate:0 -5px;rotate:calc(var(--tilt,1) * 1.4deg);animation-timing-function:ease-in-out}
-  78%{translate:0 0;rotate:calc(var(--tilt,1) * -.6deg);animation-timing-function:ease-in-out}
-  100%{translate:0 0;rotate:0deg}
+  42%{translate:0 0;rotate:calc(var(--tilt,1) * 1.2deg);scale:1;animation-timing-function:ease-out}
+  52%{scale:1.04 .92;animation-timing-function:ease-out}
+  68%{translate:0 -9px;rotate:calc(var(--tilt,1) * -1deg);scale:.99 1.02;animation-timing-function:ease-in}
+  83%{translate:0 0;rotate:calc(var(--tilt,1) * .4deg);scale:1.015 .98;animation-timing-function:ease-out}
+  100%{translate:0 0;rotate:0deg;scale:1}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}

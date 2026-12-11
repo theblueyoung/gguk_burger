@@ -119,7 +119,7 @@ if (!landed) whenStill(stage, () => {
   landed = true;
   stage.style.setProperty('--drop', `${stage.clientHeight}px`);
   [...$('stack').children].forEach((el, i) => {
-    el.style.animationDelay = `${i * 210}ms`;
+    el.style.animationDelay = `${i * 180}ms`;
     el.style.setProperty('--tilt', i % 2 ? 1 : -1);
     el.classList.replace('wait', 'fall');
   });
@@ -152,9 +152,29 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   }, { threshold: [0, 0.6] }).observe(facts);
 }
 
-// 꾹 배지: 누르면 여러 바퀴 돌다가 서서히 멈춘다
+// 꾹 배지: 누르면 돌면서 철판 영상까지 부드럽게 내려간다 (배지는 제자리에 남는다)
 const stamp = document.querySelector('.stamp');
+let gliding = false;
 stamp.addEventListener('click', () => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || stamp.getAnimations().length) return;
-  stamp.animate({ rotate: ['0deg', '2160deg'] }, { duration: 4500, easing: 'cubic-bezier(.2,.6,.2,1)' });
+  const section = document.getElementById('sizzle');
+  const r = section.getBoundingClientRect();
+  const from = scrollY;
+  const to = from + r.top - Math.max(0, (innerHeight - r.height) / 2); // 화면보다 낮으면 가운데에 맞춘다
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return scrollTo({ top: to, behavior: 'instant' });
+  if (gliding) return;
+  gliding = true;
+  stamp.animate({ rotate: ['0deg', '1440deg'] }, { duration: 3000, easing: 'cubic-bezier(.3,.5,.2,1)' });
+
+  let stopped = false;
+  const stop = () => { stopped = true; }; // 사용자가 직접 스크롤하면 자동 이동을 멈춘다
+  addEventListener('wheel', stop, { once: true, passive: true });
+  addEventListener('touchstart', stop, { once: true, passive: true });
+  const t0 = performance.now() + 250;
+  requestAnimationFrame(function step(now) {
+    const t = Math.min(1, Math.max(0, (now - t0) / 1600));
+    const eased = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+    if (!stopped) scrollTo({ top: from + (to - from) * eased, behavior: 'instant' });
+    if (t < 1 && !stopped) requestAnimationFrame(step);
+    else gliding = false;
+  });
 });
