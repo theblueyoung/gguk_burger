@@ -32,7 +32,7 @@ p{text-wrap:pretty}
 .topbar :focus-visible{outline-color:var(--yellow)}
 .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;height:96px}
 .nav .logo{justify-self:start;display:flex;align-items:center;gap:12px}
-.logo img{width:auto;height:76px}
+.logo img{width:auto;height:84px}
 .nav nav{grid-column:2}
 .nav .btn{grid-column:3;justify-self:end}
 .logo{font:48px/1 var(--en);letter-spacing:.02em;color:var(--yellow)}
@@ -212,7 +212,7 @@ p{text-wrap:pretty}
   body{font-size:16px}
   .nav{height:72px}
   .logo{font-size:36px}
-  .logo img{height:56px}
+  .logo img{height:60px}
   .nav .logo{gap:8px}
   .nav .btn{min-height:44px;padding:0 18px;font-size:15px}
   .hero{height:auto;display:flex;flex-direction:column}
